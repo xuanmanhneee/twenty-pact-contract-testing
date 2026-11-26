@@ -174,7 +174,7 @@ Quan sát hành vi Twenty v2.46.0 (không phải lỗi): phiên sai trả HTTP 2
 
 # Đóng góp và lịch sử commit
 
-**CHỜ:** cập nhật sau khi cả nhóm hoàn thành phần việc và chốt peer review (`docs/report/phan-cong-cong-viec.md`).
+**CHỜ:** cập nhật sau khi cả nhóm hoàn thành phần việc và chốt peer review.
 
 Số commit đến 21/11/2026 (`git shortlog -sn --all`): Mạnh 12 · Phước 6 · Luyến 0
 

@@ -64,4 +64,4 @@ Thay đổi chỉ mô phỏng ở lớp proxy, chưa sửa mã máy chủ thật
 Thêm interaction cho các thao tác khác (cập nhật, xóa, bộ lọc), dùng Pact Broker và CI, tự động hóa đăng nhập để lấy phiên.
 
 **Ai làm gì?**
-Xem bảng phân công và lịch sử commit: `docs/report/phan-cong-cong-viec.md` và `git shortlog -sn`.
+Xem lịch sử commit: `git shortlog -sn` và `git log --oneline`.

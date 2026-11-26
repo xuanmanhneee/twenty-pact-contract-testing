@@ -25,7 +25,7 @@ Mục đích: chứng minh hợp đồng bắt được breaking change mà khô
 | Mã | Thay đổi mô phỏng | Phía | Interaction phải fail | Kết quả (21/11/2026) |
 |---|---|---|---|---|
 | M-0 | Đối chứng: proxy chuyển tiếp nguyên vẹn | Provider | (không) | 7/7 OK, khớp |
-| M-1 | Đổi `jobTitle` → `jobTitleName` trong hợp đồng | Consumer | I-01 | Đã chạy 16/11, I-01 fail, còn lại pass |
+| M-1 | Đổi `jobTitle` → `jobTitleName` trong hợp đồng | Consumer | I-01 | Chạy lại 26/11 trên bộ 7 interaction: consumer 7/7, provider 6/7, chỉ I-01 fail (log `logs/provider-run-break-7.log`); khôi phục xong 7/7 |
 | M-2 | Provider đổi tên `jobTitle` → `jobTitleName` | Provider | I-01, I-03 | Khớp: đúng I-01 và I-03 fail |
 | M-3 | Provider xóa field `amount` | Provider | I-04 | Khớp: chỉ I-04 fail |
 | M-4 | Provider đổi kiểu `totalCount` từ số sang chuỗi | Provider | I-01, I-02, I-04 | Khớp: đúng 3 interaction đó fail |

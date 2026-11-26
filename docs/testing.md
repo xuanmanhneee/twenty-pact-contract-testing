@@ -65,7 +65,7 @@ Bảng tổng hợp: `logs/experiments/summary.md` (và `summary.json`). Log đ�
 
 **Nhận xét:** mỗi thay đổi phá vỡ chỉ làm fail đúng các interaction có dùng field đó (không báo động giả), thay đổi chỉ thêm field (M-6) không làm fail interaction nào. Điều này khớp tiêu chí D.6 trong [contract-testing.md](contract-testing.md): mỗi loại thay đổi (đổi tên, xóa, đổi kiểu) làm ít nhất 1 interaction fail, và báo động giả bằng 0.
 
-Lưu ý trung thực: các thay đổi được mô phỏng ở lớp proxy, không phải do lập trình viên Twenty thật sự sửa mã server. Mỗi lượt chạy một lần (thời gian ~2,7 đến 3,3 s), chưa lặp nhiều lần để đo độ ổn định.
+**Giới hạn:** các thay đổi được mô phỏng ở lớp proxy; mã server Twenty không bị sửa. Mỗi lượt chạy một lần (khoảng 2,7 đến 3,3 s), chưa lặp để đo độ ổn định.
 
 ## Kết quả đo (16/11/2026, Windows 11, Node v26.13.0, Pact 16.5.0, Twenty v2.46.0)
 | Lượt chạy | Interaction | Pass | Fail | Thời gian vitest |

@@ -49,7 +49,7 @@ Từ request thật của twenty-front v2.46.0, bắt bằng Chromium và đối
 Là bước đưa máy chủ về trạng thái mà interaction cần (ví dụ "có ít nhất 1 Person"). I-03 tạo bản ghi thật nên có `setup` và `teardown` xóa fixture để chạy lặp được.
 
 **Có phát hiện lỗi của Twenty không?**
-Chưa. Bốn vấn đề nhóm gặp (KI-1 đến KI-4) đều nằm ở môi trường test của nhóm. Chất lượng bộ test được chứng minh bằng thí nghiệm: M-2, M-3, M-4 fail đúng chỗ, M-0 và M-6 không báo động giả.
+Chưa. Bốn vấn đề đã gặp (KI-1 đến KI-4) đều thuộc môi trường và harness kiểm thử, không phải lỗi của Twenty. Chất lượng bộ test được chứng minh bằng thí nghiệm: M-2, M-3, M-4 fail đúng chỗ, M-0 và M-6 không báo động giả.
 
 **KI-4 là gì?**
 Gọi thẳng Twenty thì 5 interaction bị 403 CSRF. Nguyên nhân gốc: Verifier gửi `Host: 127.0.0.1:<cổng ngẫu nhiên>` và Twenty đối chiếu Origin với Host. Nhóm bắt request thực tế, thử các giá trị Host khác nhau để xác nhận, rồi đặt lại Host trong `requestFilter`.

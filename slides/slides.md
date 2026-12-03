@@ -3,41 +3,65 @@ theme: default
 title: Contract Testing (Pact) cho Twenty CRM
 info: |
   Nhóm 12 - Kiểm thử Phần mềm - ĐH Đà Lạt
-  Số liệu lấy từ docs/testing.md và logs/ (lượt chạy 21/11/2026).
-class: text-left
+  Số liệu lấy từ docs/testing.md và logs/ (lượt chạy 26/11/2026 trên Docker dựng mới).
+layout: cover
+class: cover-slide text-left
 transition: none
 mdc: true
 ---
 
+<div class="tag">Đề tài R10 × K04 · Kiểm thử Phần mềm · ĐH Đà Lạt</div>
+
 # Contract Testing (Pact) cho Twenty CRM
 
-Đề tài R10 × K04 · Môn Kiểm thử Phần mềm · ĐH Đà Lạt
+Phát hiện sớm khi giao diện và máy chủ không còn "hiểu nhau"
 
-Nhóm 12: Phan Lê Xuân Mạnh (2312686) · Liêng Hót Ha Luyến (2312682) · Mai Quý Phước (2312716)
+<div class="team">
+  <div><b>Phan Lê Xuân Mạnh</b>2312686</div>
+  <div><b>Liêng Hót Ha Luyến</b>2312682</div>
+  <div><b>Mai Quý Phước</b>2312716</div>
+</div>
 
-GV: Nguyễn Thế Lâm
+<div class="gv">Nhóm 12 · Giảng viên: Nguyễn Thế Lâm</div>
 
 <!--
-Mở đầu 20 giây: giới thiệu nhóm và đề tài. Số liệu trong slide lấy từ lượt chạy ngày 21/11/2026.
+Mở đầu 20 giây: giới thiệu nhóm và đề tài. Số liệu trong slide lấy từ lượt chạy ngày 26/11/2026.
 -->
 
 ---
 
 # Vấn đề
 
+<div class="grid g2" style="align-items:center">
+<div>
+
 - Twenty gồm giao diện (**twenty-front**) và máy chủ (**twenty-server**), giao tiếp qua **GraphQL**
 - Máy chủ đổi tên, xóa hoặc đổi kiểu một field mà giao diện vẫn dùng → **giao diện vỡ**
-- Test riêng từng khối **không thấy** lỗi này, E2E thì chậm và khó chỉ ra bên nào sai
+- Test riêng từng khối **không thấy** lỗi này
+- E2E thì chậm và khó chỉ ra bên nào sai
 
-**Câu hỏi:** làm sao phát hiện nhanh khi hai bên không còn "hiểu nhau"?
+</div>
+<div class="flow" style="flex-direction:column">
+  <div class="box blue"><b>twenty-front</b>vẫn gửi <span class="chip">jobTitle</span></div>
+  <div class="arrow" style="transform:rotate(90deg)">→</div>
+  <div class="box amber"><b>twenty-server</b>đã đổi thành <span class="chip">jobTitleName</span></div>
+  <div class="arrow" style="font-size:1.2rem;color:#b91c1c">giao diện vỡ, test riêng từng khối vẫn xanh</div>
+</div>
+</div>
+
+<div class="callout"><b>Câu hỏi:</b> làm sao phát hiện nhanh khi hai bên không còn "hiểu nhau"?</div>
 
 ---
 
 # Contract testing và Pact
 
-1. **Consumer** (giao diện) khai báo: tôi gửi request này, tôi mong nhận response dạng này
-2. Pact lưu thành **hợp đồng** (file JSON)
-3. **Provider** (máy chủ): Verifier phát lại từng request vào máy chủ thật và so sánh với hợp đồng
+<div class="grid g3">
+  <div class="card"><div class="step-no">1</div><h3>Consumer khai báo</h3><p>Giao diện nói: tôi gửi request này, tôi mong nhận response dạng này.</p></div>
+  <div class="card"><div class="step-no">2</div><h3>Hợp đồng</h3><p>Pact lưu thành file JSON, là cầu nối giữa hai bên.</p></div>
+  <div class="card"><div class="step-no">3</div><h3>Provider verify</h3><p>Verifier phát lại từng request vào máy chủ thật và so sánh với hợp đồng.</p></div>
+</div>
+
+<br>
 
 | | Contract test | Integration / E2E |
 |---|---|---|
@@ -49,14 +73,32 @@ Mở đầu 20 giây: giới thiệu nhóm và đề tài. Số liệu trong sli
 
 # Hệ thống và phạm vi
 
-- Twenty CRM **v2.46.0**, chạy bằng **Docker** (image pin theo digest, PostgreSQL 16, Redis)
-- Consumer: `twenty-front` · Provider: `twenty-server` · Pact 16.5.0, vitest
-- Giao tiếp: `POST /graphql` (dữ liệu) và `POST /metadata` (người dùng hiện tại)
-- **Phạm vi:** 7 interaction, chỉ kiểm hình dạng dữ liệu (status, header, cấu trúc và kiểu của body). Không kiểm nghiệp vụ, hiệu năng
+<div class="grid" style="grid-template-columns: 1fr 1.1fr; gap:1.4rem; align-items:center">
+<div>
 
-<!--
-Sơ đồ kiến trúc dạng ảnh do Luyến vẽ (TASKS 3.1): chèn ở slide này khi có.
--->
+- Twenty CRM **v2.46.0** chạy bằng **Docker** (image pin theo digest, PostgreSQL 16, Redis)
+- Consumer: `twenty-front` · Provider: `twenty-server`
+- Pact 16.5.0, vitest
+- `POST /graphql` (dữ liệu) và `POST /metadata` (người dùng hiện tại)
+
+<div class="callout warn" style="font-size:1rem"><b>Phạm vi:</b> 7 interaction, chỉ kiểm hình dạng dữ liệu. Không kiểm nghiệp vụ, hiệu năng.</div>
+
+</div>
+<div>
+  <img class="shot" src="/img/people.png" alt="Trang People của Twenty chạy thật" />
+  <div class="note">Twenty thật chạy bằng Docker: trang People mà giao diện lấy dữ liệu qua GraphQL.</div>
+</div>
+</div>
+
+---
+
+# Kiến trúc
+
+<div style="text-align:center">
+  <img class="shot" src="/img/kien-truc.png" style="max-height:370px" alt="Sơ đồ kiến trúc: Twenty (consumer, provider) và bộ kiểm thử Pact" />
+</div>
+
+<div class="note" style="text-align:center">Trái: hệ thống được kiểm thử (Docker). Phải: bộ kiểm thử Pact của nhóm. Mũi tên đỏ: Verifier phát lại request vào provider thật.</div>
 
 ---
 
@@ -64,46 +106,53 @@ Sơ đồ kiến trúc dạng ảnh do Luyến vẽ (TASKS 3.1): chèn ở slide
 
 | ID | Nội dung | Endpoint |
 |---|---|---|
-| I-01 | Xem danh sách People | /graphql |
-| I-02 | Xem danh sách Companies | /graphql |
-| I-03 | Tạo Person (mutation) | /graphql |
-| I-04 | Xem Opportunities | /graphql |
-| I-05 | Lấy người dùng hiện tại | /metadata |
-| I-06 | Phiên sai → vẫn **HTTP 200** + `errors[]` | /graphql |
-| I-07 | Thiếu Origin → **403** `CSRF_ORIGIN_MISMATCH` | /graphql |
+| I-01 | Xem danh sách People | <span class="chip">/graphql</span> |
+| I-02 | Xem danh sách Companies | <span class="chip">/graphql</span> |
+| I-03 | Tạo Person (mutation) | <span class="chip">/graphql</span> |
+| I-04 | Xem Opportunities | <span class="chip">/graphql</span> |
+| I-05 | Lấy người dùng hiện tại | <span class="chip">/metadata</span> |
+| I-06 | Phiên sai → vẫn **HTTP 200** + `errors[]` | <span class="chip">/graphql</span> |
+| I-07 | Thiếu Origin → **403** `CSRF_ORIGIN_MISMATCH` | <span class="chip">/graphql</span> |
 
-Request lấy từ **twenty-front thật**, bắt bằng Chromium, đối chiếu từng byte với `tests/queries.js`
+<div class="note">Request lấy từ <b>twenty-front thật</b>, bắt bằng Chromium, đối chiếu từng byte với <code>tests/queries.js</code>.</div>
 
 ---
 
 # Quy trình
 
-```text
- request thật của twenty-front
-          │  (bắt bằng Chromium)
-          ▼
- consumer test (npm run test:consumer)  ──►  pacts/*.json  (hợp đồng)
-                                                   │
-                                                   ▼
- Verifier (npm run test:provider)  ──►  Twenty thật :3000  ──►  so sánh response
-          ▲
-   provider state: dữ liệu mẫu, xóa fixture I-03 (setup/teardown)
-```
+<div class="flow">
+  <div class="box blue"><b>Request thật</b>của twenty-front<br><span class="note">bắt bằng Chromium</span></div>
+  <div class="arrow">→</div>
+  <div class="box green"><b>Consumer test</b><span class="chip">test&#58;consumer</span></div>
+  <div class="arrow">→</div>
+  <div class="box amber"><b>Hợp đồng</b><span class="chip">pacts/*.json</span></div>
+</div>
 
-Chạy toàn bộ bằng một lệnh: `npm run all` (khoảng 20 giây)
+<div class="flow" style="margin-top:0">
+  <div class="box amber"><b>Hợp đồng</b><span class="chip">pacts/*.json</span></div>
+  <div class="arrow">→</div>
+  <div class="box green"><b>Verifier</b><span class="chip">test&#58;provider</span></div>
+  <div class="arrow">→</div>
+  <div class="box blue"><b>Twenty thật</b><span class="chip">&#58;3000</span><br>so sánh response</div>
+</div>
+
+<div class="callout">
+<b>Provider state:</b> dữ liệu mẫu, xóa fixture I-03 (setup/teardown). Chạy toàn bộ bằng một lệnh <code>npm run all</code>, khoảng 20 giây (26/11: 23 giây).
+</div>
 
 ---
 
-# Kết quả (21/11/2026)
+# Kết quả (26/11/2026)
 
-| Lượt chạy | Interaction | Đạt | Thời gian |
-|---|---|---|---|
-| Consumer | 7 | **7** | 1,25 s |
-| Provider verify (gọi thẳng :3000) | 7 | **7** | 3,16 s |
+<div class="grid g3">
+  <div class="card stat"><div class="num">7/7</div><div class="lbl">Consumer</div><div class="sub">2,2 s</div></div>
+  <div class="card stat"><div class="num">7/7</div><div class="lbl">Provider verify</div><div class="sub">gọi thẳng <code>&#58;3000</code> · 3,0 s</div></div>
+  <div class="card stat"><div class="num">5/5</div><div class="lbl">Thí nghiệm khớp kỳ vọng</div><div class="sub">17,7 s</div></div>
+</div>
 
-Thời gian verify từng interaction: I-01 302 ms · I-02 84 ms · I-03 1,10 s (có setup/teardown) · I-04 81 ms · I-05 103 ms · I-06 18 ms · I-07 16 ms
+<div class="callout" style="margin-top:1.2rem"><span class="ok">ĐẠT</span> <code>npm run all</code>: <b>TẤT CẢ ĐẠT</b> trên Docker dựng mới</div>
 
-Nguồn: `docs/testing.md`, `logs/provider-run-direct-21-11.log`
+<div class="note">Thời gian từng interaction (lượt 21/11): I-01 302 ms · I-03 1,10 s (có setup/teardown) · các interaction còn lại dưới 110 ms.<br>Nguồn: <code>logs/run-all-summary.md</code>, <code>docs/testing.md</code></div>
 
 ---
 
@@ -111,15 +160,18 @@ Nguồn: `docs/testing.md`, `logs/provider-run-direct-21-11.log`
 
 Proxy sửa JSON response; máy chủ Twenty thật **không bị sửa**.
 
-| Mã | Thay đổi | Interaction fail | Kết quả |
-|---|---|---|---|
-| M-0 | Đối chứng (không đổi) | không | khớp |
-| M-2 | Đổi tên `jobTitle` | I-01, I-03 | khớp |
-| M-3 | Xóa field `amount` | I-04 | khớp |
-| M-4 | `totalCount` từ số sang chuỗi | I-01, I-02, I-04 | khớp |
-| M-6 | Thêm field mới | không | khớp (không báo động giả) |
+<table>
+<thead><tr><th>Mã</th><th>Thay đổi</th><th>Interaction fail</th><th>Kết quả</th></tr></thead>
+<tbody>
+<tr><td><b>M-0</b></td><td>Đối chứng (không đổi)</td><td><span class="ok">không</span></td><td><span class="ok">khớp</span></td></tr>
+<tr><td><b>M-2</b></td><td>Đổi tên <code>jobTitle</code></td><td><span class="fail">I-01</span> <span class="fail">I-03</span></td><td><span class="ok">khớp</span></td></tr>
+<tr><td><b>M-3</b></td><td>Xóa field <code>amount</code></td><td><span class="fail">I-04</span></td><td><span class="ok">khớp</span></td></tr>
+<tr><td><b>M-4</b></td><td><code>totalCount</code> từ số sang chuỗi</td><td><span class="fail">I-01</span> <span class="fail">I-02</span> <span class="fail">I-04</span></td><td><span class="ok">khớp</span></td></tr>
+<tr><td><b>M-6</b></td><td>Thêm field mới</td><td><span class="ok">không</span></td><td><span class="ok">khớp</span> (không báo động giả)</td></tr>
+</tbody>
+</table>
 
-→ Mỗi thay đổi phá vỡ chỉ làm fail **đúng** interaction dùng field đó
+<div class="callout">Mỗi thay đổi phá vỡ chỉ làm fail <b>đúng</b> interaction dùng field đó.</div>
 
 ---
 layout: center
@@ -134,7 +186,7 @@ npm run experiments -- M-2   # I-01, I-03 FAILED: missing key jobTitle
 npm run experiments -- M-6   # 7/7 OK, thêm field không làm fail
 ```
 
-Dự phòng: `logs/provider-run-direct-21-11.log`, `logs/experiments/summary.md`
+<div class="note">Dự phòng: <code>logs/provider-run-direct-21-11.log</code> (lượt 21/11), <code>logs/experiments/summary.md</code></div>
 
 ---
 
@@ -142,50 +194,52 @@ Dự phòng: `logs/provider-run-direct-21-11.log`, `logs/experiments/summary.md`
 
 | Mã | Hiện tượng | Nguyên nhân gốc | Xử lý |
 |---|---|---|---|
-| KI-1 | I-07 nhận 200 thay vì 403 | Proxy đặt Origin cho mọi request | Chỉ đặt Origin khi request gốc có |
-| KI-2 | Thiếu provider state | Chưa có handler | Đủ 7 handler |
-| KI-3 | I-03 tạo Person thật, chạy lặp trùng UUID | Không có teardown | setup/teardown xóa fixture |
-| KI-4 | Gọi thẳng Twenty: 5 interaction bị 403 | Verifier gửi `Host: 127.0.0.1:<cổng ngẫu nhiên>`, Twenty đối chiếu Origin với Host | `requestFilter` đặt lại Host |
+| **KI-1** | I-07 nhận 200 thay vì 403 | Proxy đặt Origin cho mọi request | Chỉ đặt Origin khi request gốc có |
+| **KI-2** | Thiếu provider state | Chưa có handler | Đủ 7 handler |
+| **KI-3** | I-03 tạo Person thật, chạy lặp trùng UUID | Không có teardown | setup/teardown xóa fixture |
+| **KI-4** | Gọi thẳng Twenty: 5 interaction bị 403 | Verifier gửi `Host: 127.0.0.1:<cổng ngẫu nhiên>`, Twenty đối chiếu Origin với Host | `requestFilter` đặt lại Host |
 
 ---
 
 # Có phát hiện lỗi của Twenty không?
 
-**Chưa.** Bốn vấn đề trên thuộc môi trường test của nhóm.
+<div class="callout warn"><b>Chưa.</b> Bốn vấn đề trên thuộc môi trường test của nhóm.</div>
 
-Thay vào đó, nhóm chứng minh bộ test **đáng tin**:
-- Provider thật thỏa hợp đồng (7/7)
-- Hợp đồng **bắt được** thay đổi phá vỡ (M-2, M-3, M-4 fail đúng chỗ)
-- Hợp đồng **không báo động giả** (M-0, M-6)
+<p style="margin-top:1rem">Thay vào đó, nhóm chứng minh bộ test <b>đáng tin</b>:</p>
 
-Quan sát hành vi Twenty v2.46.0 (không phải lỗi): phiên sai trả HTTP 200 thay vì 401; 403 CSRF không có `extensions.code`
+<div class="grid g3">
+  <div class="card"><span class="ok">ĐẠT</span><h3>Provider thật thỏa hợp đồng</h3><p>7/7</p></div>
+  <div class="card"><span class="ok">ĐẠT</span><h3>Bắt được thay đổi phá vỡ</h3><p>M-2, M-3, M-4 fail đúng chỗ</p></div>
+  <div class="card"><span class="ok">ĐẠT</span><h3>Không báo động giả</h3><p>M-0, M-6</p></div>
+</div>
+
+<div class="note">Quan sát hành vi Twenty v2.46.0 (không phải lỗi): phiên sai trả HTTP 200 thay vì 401; 403 CSRF không có <code>extensions.code</code>.</div>
 
 ---
 
 # Hạn chế
 
-- Thay đổi chỉ **mô phỏng ở lớp proxy**, chưa sửa mã máy chủ thật; mỗi lượt chạy một lần
-- Phiên đăng nhập lấy thủ công, có thời hạn
-- Mã nguồn đối chiếu (tag `sdk/v2.46.0`) trùng ngày build image nhưng chưa chứng minh khớp từng byte
-- Không có Pact Broker và CI
-- Chỉ kiểm hình dạng dữ liệu của 7 interaction
+<div class="grid g2">
+  <div class="card"><h3>Mô phỏng ở lớp proxy</h3><p>Thay đổi chưa sửa mã máy chủ thật; mỗi lượt chạy một lần.</p></div>
+  <div class="card"><h3>Phiên đăng nhập thủ công</h3><p>Lấy từ trình duyệt, có thời hạn.</p></div>
+  <div class="card"><h3>Mã nguồn đối chiếu</h3><p>Tag <code>sdk/v2.46.0</code> trùng ngày build image nhưng chưa chứng minh khớp từng byte.</p></div>
+  <div class="card"><h3>Chưa có Pact Broker và CI</h3><p>Chỉ kiểm hình dạng dữ liệu của 7 interaction.</p></div>
+</div>
 
 ---
 
 # Đóng góp và lịch sử commit
 
-**CHỜ:** cập nhật sau khi cả nhóm hoàn thành phần việc và chốt peer review.
+<div class="grid g3">
+  <div class="card stat"><div class="num" style="color:var(--accent)">35</div><div class="lbl">Mạnh</div><div class="sub">Docker, provider verify, KI-1 đến KI-4, thí nghiệm phá hợp đồng, <code>npm run all</code></div></div>
+  <div class="card stat"><div class="num" style="color:var(--accent)">21</div><div class="lbl">Luyến</div><div class="sub">Kiến trúc và sơ đồ, báo cáo phần A, B, D, lượt chạy máy sạch, tài liệu cài đặt</div></div>
+  <div class="card stat"><div class="num" style="color:var(--accent)">5</div><div class="lbl">Phước</div><div class="sub">Scenario, consumer test I-02 đến I-07, log/metrics</div></div>
+</div>
 
-Số commit đến 21/11/2026 (`git shortlog -sn --all`): Mạnh 12 · Phước 6 · Luyến 0
-
-| Người | Việc chính |
-|---|---|
-| Mạnh | Docker, provider verify, KI-1 đến KI-4, thí nghiệm phá hợp đồng, `npm run all` |
-| Phước | Scenario, consumer test I-02 đến I-07, log/metrics |
-| Luyến | Kiến trúc, sơ đồ, tài liệu on-boarding (đang thực hiện) |
+<div class="note">Số commit không tính merge, đến tag <code>v1.0-final</code> (<code>git shortlog -sn v1.0-final</code>). Nhiều commit là tài liệu và log, nên số commit không phản ánh đầy đủ khối lượng công việc.</div>
 
 <!--
-Trước buổi bảo vệ: thay bảng bằng số liệu thật từ git và peer review. Không nói quá những việc chưa làm.
+Số liệu lấy từ git đến tag v1.0-final. Chi tiết đóng góp từng người nằm trong bản phân công đã nộp. Không nói quá những việc chưa làm.
 -->
 
 ---
@@ -197,7 +251,7 @@ Trước buổi bảo vệ: thay bảng bằng số liệu thật từ git và p
 - Bài học lớn nhất: lỗi nằm ở tương tác với **cơ chế bảo mật** (CSRF qua Origin và Host), không phải ở hình dạng dữ liệu
 - Hướng mở rộng: thêm interaction (cập nhật, xóa, lọc), Pact Broker + CI, tự động hóa đăng nhập
 
-**Cảm ơn thầy và các bạn. Xin nghe câu hỏi.**
+<div class="callout" style="font-size:1.3rem;text-align:center"><b>Cảm ơn thầy và các bạn. Xin nghe câu hỏi.</b></div>
 
 <!--
 Câu hỏi dự kiến và gợi ý trả lời: docs/demo.md mục 5.
